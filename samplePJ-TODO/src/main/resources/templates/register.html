@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>ユーザー登録</title>
+
+	<style>
+		body {
+			background-color: white;
+			display: flex;
+			justify-content: center;
+			align-items: flex-start;
+			height: 100vh;
+			margin: 0 auto;
+			padding-top: 80px;
+		}
+
+		.username-box {
+			background: white;
+			padding: 30px;
+			width: 300px;
+			border-radius: 8px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+			text-align: center;
+		}
+
+		h2 {
+			margin-bottom: 20px;
+		}
+
+		input {
+			width: 100%;
+			padding: 10px;
+			margin-bottom: 15px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+		}
+
+		button {
+			width: 100%;
+			padding: 10px;
+			background-color: green;
+			color: white;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="username-box">
+		<h2>ユーザー登録</h2>
+		<form action="/register" method="post">
+
+			<div>
+				<label style="display: block; text-align: left;">
+					ユーザー名(半角英字)
+				</label>
+				<input type="text" name="username">
+			</div>
+
+			<div>
+				<label style="display: block; text-align: left;">
+					パスワード(半角英数字)
+				</label>
+				<input type="text" name="password">
+			</div>
+
+			<button type="submit">登録</button>
+			<p style="margin-top: 10px;">
+				<a href="/login" style="color: blue; text-decoration: none;">
+					ログインはこちら
+				</a>
+			</p>
+		</form>
+	</div>
+</body>
+
+</html>

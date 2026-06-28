@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>タスク編集</title>
+</head>
+
+<body>
+	<style>
+		body {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 80vh;
+			margin: 0;
+		}
+
+		.container {
+			width: 500px;
+		}
+	</style>
+
+	<div class="container">
+		<form th:action="@{/tasks/edit/{id}(id=${task.id})}" th:object="${task}" method="post">
+			<h1 style="text-align: left">タスク編集</h1>
+
+			<style>
+				input {
+					width: 100%;
+					padding: 8px;
+					margin-bottom: 10px;
+				}
+			</style>
+
+			<p>
+				<label for="title">タイトル</label>
+				<br><input type="text" th:field="*{title}" />
+			</p>
+			<p>
+				<label for="content">内容</label>
+				<br><input type="text" th:field="*{content}" />
+			</p>
+			<p>
+				<label for="name">登録者</label>
+				<br><input type="text" th:field="*{name}" />
+			</p>
+			<p>
+				<label for="startDate">開始日</label>
+				<br><input type="date" th:field="*{startDate}" />
+			</p>
+			<p>
+				<label for="endDate">終了日</label>
+				<br><input type="date" th:field="*{endDate}" />
+			</p>
+			<input type="hidden" th:field="*{id}" />
+			<style>
+				.styled-button {
+					padding: 10px;
+					border: none;
+					color: white;
+				}
+
+				.blue {
+					background-color: blue;
+					width: 15%;
+				}
+
+				.gray {
+					background-color: gray;
+					width: 30%;
+				}
+			</style>
+			<button class="styled-button blue" type="submit">更新</button>
+			<a th:href="@{/tasks}" class="styled-button gray">←キャンセル</a>
+			</form>
+	</div>
+</body>
+
+</html>
